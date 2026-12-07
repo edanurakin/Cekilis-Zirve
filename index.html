@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTU.AI Data &amp; AI Summit — Çekiliş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Minimal Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="assets/ktuai-logo-color.png" alt="KTU.AI" class="brand__logo" />
+        <span class="brand__sep"></span>
+        <span class="brand__event">DATA &amp; AI SUMMIT</span>
+      </div>
+
+      <button type="button" class="drawer-toggle" id="drawerToggleBtn">
+        ☰ Liste &amp; Ayarlar
+      </button>
+    </header>
+
+    <!-- Sponsor & Stant Avı Tabs -->
+    <nav class="tabs-bar" id="tabsBar" aria-label="Çekiliş Sekmeleri"></nav>
+
+    <!-- Clean Full-Stage Display -->
+    <main class="stage">
+      <div class="stage__head">
+        <div class="stage__brand-row" id="stageBrandRow">
+          <div class="sponsor-logo-wrap is-hidden" id="sponsorLogoWrap">
+            <img id="sponsorLogoImg" class="sponsor-logo-img" alt="" />
+          </div>
+          <div>
+            <div class="stage__badges">
+              <span class="stage__mode" id="stageModeLabel">SPONSORLUK ÇEKİLİŞİ</span>
+              <span class="tier-badge is-hidden" id="tierBadge">GÜMÜŞ SPONSOR</span>
+            </div>
+            <h1 class="stage__title" id="stagePrizeTitle">Sopung</h1>
+          </div>
+        </div>
+
+        <!-- Multi-prize selector for brands with >1 prize -->
+        <div class="prize-pills is-hidden" id="prizePills"></div>
+
+        <p class="stage__meta" id="stageMeta">Liste yüklemek için sağ üstten "Liste &amp; Ayarlar"ı açın</p>
+      </div>
+
+      <div class="drum" id="drumBox">
+        <span class="drum__kicker is-hidden" id="drumKicker">ASİL KAZANAN</span>
+        <div class="drum__name" id="drumName">Çekilişe Hazır</div>
+        <ul class="drum__list is-hidden" id="drumPrimaryList"></ul>
+      </div>
+
+      <div class="stage__actions">
+        <button type="button" class="btn-draw" id="drawBtn" disabled>
+          Çekilişi Başlat
+        </button>
+      </div>
+
+      <!-- Clean Reserves Below -->
+      <section class="results is-hidden" id="resultsArea">
+        <div class="result-box" id="reserveBox">
+          <h2 class="result-box__title result-box__title--reserve">Yedekler</h2>
+          <ul class="result-list" id="reserveWinnersList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Collapsible Backdrop & Left Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="setupDrawer" aria-hidden="true">
+    <div class="drawer__head">
+      <strong>Liste &amp; Ayarlar</strong>
+      <button type="button" class="drawer__close" id="drawerCloseBtn" aria-label="Kapat">✕</button>
+    </div>
+
+    <div class="drawer__body">
+      <!-- List Upload / Paste -->
+      <div class="block">
+        <div class="block__row">
+          <span class="block__label" id="poolListLabel">Son Oturum QR Listesi</span>
+          <button type="button" class="text-btn" id="loadSampleBtn">Örnek Yükle</button>
+        </div>
+
+        <label class="file-btn">
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.json" multiple hidden />
+          <span>Dosya Seç (1 veya Birden Fazla CSV)</span>
+        </label>
+
+        <textarea id="pasteInput" class="textarea" rows="4"
+          placeholder="Veya isimleri / Excel tablosunu buraya yapıştırın..."></textarea>
+
+        <div class="block__row">
+          <button type="button" class="btn-soft" id="applyListBtn">Listeyi Uygula</button>
+          <span class="pool-status" id="poolStatus">0 kişi hazır</span>
+        </div>
+      </div>
+
+      <!-- Stant Avi Threshold -->
+      <div class="block is-hidden" id="stantBlock">
+        <div class="block__row">
+          <span class="block__label">Minimum Doğru / Puan</span>
+          <div class="mini-stepper">
+            <button type="button" id="minScoreDec">−</button>
+            <input type="number" id="minScoreInput" value="6" min="0" max="100" />
+            <button type="button" id="minScoreInc">+</button>
+          </div>
+        </div>
+        <span class="hint" id="stantHint">Örn: 8 soruda en az 6 yapanlar dahil edilir.</span>
+      </div>
+
+      <!-- Multi-Session Attendance Filter (for QR pool) -->
+      <div class="block" id="sessionFilterBlock">
+        <div class="block__row">
+          <span class="block__label">En Az Oturum Katılımı</span>
+          <div class="mini-stepper">
+            <button type="button" id="minSessionsDec">−</button>
+            <input type="number" id="minSessionsInput" value="1" min="1" max="10" />
+            <button type="button" id="minSessionsInc">+</button>
+          </div>
+        </div>
+        <div class="block__row">
+          <span class="hint" id="sessionHint">4 oturum CSV'sini birlikte seçerseniz en az 3'üne katılanları otomatik
+            süzer.</span>
+          <button type="button" class="text-btn text-btn--danger is-hidden" id="clearSessionsBtn">Temizle</button>
+        </div>
+      </div>
+
+      <!-- Active Prize Override -->
+      <div class="block">
+        <span class="block__label">Seçili Ödül Adı</span>
+        <input type="text" id="prizeInput" class="input" value="2 Adet 3'lü Menü" placeholder="Ödül adını yazın" />
+      </div>
+
+      <div class="block">
+        <div class="count-row">
+          <div>
+            <span class="block__label">Asil Sayısı</span>
+            <div class="mini-stepper">
+              <button type="button" id="winnerDec">−</button>
+              <input type="number" id="winnerCountInput" value="2" min="1" max="50" />
+              <button type="button" id="winnerInc">+</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="block__row">
+              <span class="block__label">Yedek</span>
+              <label class="opt-check">
+                <input type="checkbox" id="autoReserveToggle" checked />
+                <span>Optimal</span>
+              </label>
+            </div>
+            <div class="mini-stepper">
+              <button type="button" id="reserveDec">−</button>
+              <input type="number" id="reserveCountInput" value="2" min="0" max="50" />
+              <button type="button" id="reserveInc">+</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="opt-check">
+          <input type="checkbox" id="excludePreviousToggle" checked />
+          <span>Önceki asil kazananları tekrar çıkarma</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="drawer__foot">
+      <button type="button" class="btn-primary-full" id="doneDrawerBtn">Ayarları Kapat ve Ekrana Dön</button>
+      <div class="drawer__links">
+        <button type="button" class="text-btn" id="exportCsvBtn" disabled>Sonuçları İndir (CSV)</button>
+        <button type="button" class="text-btn text-btn--danger" id="resetHistoryBtn" disabled>Geçmişi Sıfırla</button>
+      </div>
+    </div>
+  </aside>
+
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <script src="app.js"></script>
+</body>
+
+</html>
