@@ -23,13 +23,18 @@
         <span class="brand__event">DATA &amp; AI SUMMIT</span>
       </div>
 
-      <button type="button" class="drawer-toggle" id="drawerToggleBtn">
-        ☰ Liste &amp; Ayarlar
-      </button>
+      <div class="header__actions">
+        <button type="button" class="drawer-toggle" id="fullscreenBtn" title="Tam ekranı aç/kapat">
+          ⛶ Tam Ekran
+        </button>
+        <button type="button" class="drawer-toggle" id="drawerToggleBtn">
+          ☰ Liste &amp; Ayarlar
+        </button>
+      </div>
     </header>
 
-    <!-- Sponsor & Stant Avı Tabs -->
-    <nav class="tabs-bar" id="tabsBar" aria-label="Çekiliş Sekmeleri"></nav>
+    <!-- Top bar for 2-raffle sessions -->
+    <div class="prize-pills prize-pills--topbar is-hidden" id="prizePills"></div>
 
     <!-- Clean Full-Stage Display -->
     <main class="stage">
@@ -38,19 +43,11 @@
           <div class="sponsor-logo-wrap is-hidden" id="sponsorLogoWrap">
             <img id="sponsorLogoImg" class="sponsor-logo-img" alt="" />
           </div>
-          <div>
-            <div class="stage__badges">
-              <span class="stage__mode" id="stageModeLabel">SPONSORLUK ÇEKİLİŞİ</span>
-              <span class="tier-badge is-hidden" id="tierBadge">GÜMÜŞ SPONSOR</span>
-            </div>
-            <h1 class="stage__title" id="stagePrizeTitle">Sopung</h1>
-          </div>
+          <span class="tier-badge is-hidden" id="tierBadge">GÜMÜŞ SPONSOR</span>
+          <h1 class="stage__title" id="stagePrizeTitle">Sopung</h1>
         </div>
 
-        <!-- Multi-prize selector for brands with >1 prize -->
-        <div class="prize-pills is-hidden" id="prizePills"></div>
-
-        <p class="stage__meta" id="stageMeta">Liste yüklemek için sağ üstten "Liste &amp; Ayarlar"ı açın</p>
+        <p class="stage__meta is-hidden" id="stageMeta"></p>
       </div>
 
       <div class="drum" id="drumBox">
@@ -84,6 +81,12 @@
     </div>
 
     <div class="drawer__body">
+      <!-- Session Selector -->
+      <div class="block">
+        <span class="block__label">Oturum Seçimi</span>
+        <div class="drawer-tabs" id="tabsBar" role="tablist" aria-label="Oturum Seçimi"></div>
+      </div>
+
       <!-- List Upload / Paste -->
       <div class="block">
         <div class="block__row">

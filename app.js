@@ -3,92 +3,90 @@
 
   const STORAGE_KEY = 'ktuai_summit_raffle_v2';
 
-  // Sponsor & Stant Avı Sekme Tanımları (En iyi sahne akışı sırasıyla)
+  // 4 Oturum Tanımı (2 çekilişli oturumlarda üstten marka seçilir)
   const TABS = [
     {
-      id: 'stant-avi',
-      name: 'Stant Avı (Mahal Waffle)',
-      pool: 'stant',
-      logo: 'assets/sponsors/mahal-waffle.png',
-      isStant: true,
-      prizes: [
-        { id: 'stant-waffle', label: '5 Adet Waffle', title: 'Stant Avı — Mahal Wafflecı (5 Waffle)', count: 5 }
-      ]
-    },
-    {
-      id: 'sopung',
-      name: 'Sopung',
-      pool: 'qr',
-      logo: 'assets/sponsors/sopung.png',
-      prizes: [
-        { id: 'sopung-menu', label: "3'lü Menü (2 Adet)", title: "Sopung — 3'lü Menü", count: 2 }
-      ]
-    },
-    {
-      id: 'no1',
-      name: 'No1',
-      pool: 'qr',
-      logo: 'assets/sponsors/no1.png',
-      prizes: [
-        { id: 'no1-menu', label: 'Dürümlü Patatesli İçecekli Menü (2 Adet)', title: 'No1 — Dürümlü Patatesli İçecekli Menü', count: 2 }
-      ]
-    },
-    {
-      id: 'hera-cafe',
-      name: 'Hera Cafe',
-      pool: 'qr',
-      logo: 'assets/sponsors/hera-cafe.png',
-      prizes: [
-        { id: 'hera-menu', label: 'Yemek Menü (4 Adet)', title: 'Hera Cafe — Yemek Menü', count: 4 }
-      ]
-    },
-    {
-      id: 'colado',
-      name: 'Colado Coffee',
-      pool: 'qr',
-      logo: 'assets/sponsors/colado.png',
-      prizes: [
-        { id: 'colado-kahve', label: 'Ücretsiz Kahve (5 Kişi)', title: 'Colado Coffee — Ücretsiz Kahve', count: 5 }
-      ]
-    },
-    {
-      id: 'istanbul-kir-pidesi',
-      name: 'İstanbul Kır Pidesi',
-      pool: 'qr',
-      logo: 'assets/sponsors/istanbul-kir-pidesi.png',
-      prizes: [
-        { id: 'ikp-menu', label: "2'li Kır Pide + 1 Ayran Menü (7 Adet)", title: "İstanbul Kır Pidesi — 2'li Kır Pide + Ayran", count: 7 }
-      ]
-    },
-    {
-      id: 'mila-cafe',
-      name: 'Mila Cafe',
-      pool: 'qr',
-      logo: 'assets/sponsors/mila-cafe.png',
+      id: 'oturum-1',
+      name: '1. Oturum • Colado Coffee',
+      pool: 'session1',
       prizes: [
         {
-          id: 'mila-all',
-          label: 'Dürüm & Pilav Çekilişi',
-          title: 'Mila Cafe — Dürüm+Ayran & Pilav+Ayran',
-          count: 8,
-          breakdown: [
-            { count: 3, label: 'Mila Dürüm + Ayran' },
-            { count: 5, label: 'Pilav + Ayran' }
-          ]
+          id: 'colado-kahve',
+          label: 'Colado Coffee (5 Kahve)',
+          title: '1. Oturum • Colado Coffee — 5 Ücretsiz Kahve',
+          logo: 'assets/sponsors/colado.jpg',
+          pool: 'session1',
+          count: 5
         }
       ]
     },
     {
-      id: 'teol',
-      name: 'Teol Dil Kursu (Final)',
-      tier: 'GÜMÜŞ SPONSOR',
-      pool: 'qr',
-      logo: 'assets/sponsors/teol.png',
+      id: 'oturum-2',
+      name: '2. Oturum • Hera & No1',
+      pool: 'session2',
       prizes: [
         {
+          id: 'hera-menu',
+          label: 'Hera Cafe (4 Menü)',
+          title: '2. Oturum • Hera Cafe — 4 Yemek Menü',
+          logo: 'assets/sponsors/hera-cafe.jpg',
+          pool: 'session2',
+          count: 4
+        },
+        {
+          id: 'no1-menu',
+          label: 'No1 (2 Menü)',
+          title: '2. Oturum • No1 — 2 Menü',
+          logo: 'assets/sponsors/no1.jpg',
+          pool: 'session2',
+          count: 2
+        }
+      ]
+    },
+    {
+      id: 'oturum-3',
+      name: '3. Oturum • Mila & Sopung',
+      pool: 'session3',
+      prizes: [
+        {
+          id: 'mila-pilav',
+          label: 'Mila Cafe (5 Pilav Menü)',
+          title: '3. Oturum • Mila Cafe — 5 Pilav Menü',
+          logo: 'assets/sponsors/mila-cafe.jpg',
+          pool: 'session3',
+          count: 5
+        },
+        {
+          id: 'sopung-menu',
+          label: "Sopung (2'li Menü)",
+          title: "3. Oturum • Sopung — 2'li Menü",
+          logo: 'assets/sponsors/sopung.jpg',
+          pool: 'session3',
+          count: 2
+        }
+      ]
+    },
+    {
+      id: 'oturum-4',
+      name: '4. Oturum • Stant Avı & Teol',
+      pool: 'session4',
+      prizes: [
+        {
+          id: 'stant-waffle',
+          label: 'Stant Avı • Mahal (5 Waffle)',
+          title: '4. Oturum • Stant Avı (Mahal Wafflecı — 5 Waffle)',
+          logo: 'assets/sponsors/mahal-waffle.jpg',
+          pool: 'stant',
+          isStant: true,
+          count: 5
+        },
+        {
           id: 'teol-all',
-          label: 'Dil Kursu Çekilişi',
-          title: 'Teol Dil Kursu — 6 Aylık / 3 Aylık / %50 İndirim',
+          label: 'Teol Dil Kursu (6 Kişi)',
+          title: '4. Oturum • Teol Dil Kursu — 6 Aylık / 3 Aylık / %50 İndirim',
+          logo: 'assets/sponsors/teol.jpg',
+          tier: 'GÜMÜŞ SPONSOR',
+          pool: 'session4',
           count: 6,
           breakdown: [
             { count: 2, label: '6 Aylık Ücretsiz Kurs' },
@@ -100,13 +98,24 @@
     }
   ];
 
+  const POOL_LABELS = {
+    session1: '1. Oturum Yoklama Listesi',
+    session2: '2. Oturum Yoklama Listesi',
+    session3: '3. Oturum Yoklama Listesi',
+    stant: 'Stant Avı Skor Listesi',
+    session4: '4. Oturum / Genel Yoklama Listeleri'
+  };
+
   const state = {
-    activeTabId: 'sopung',
-    activePrizeId: 'sopung-menu',
-    drawerPool: 'qr', // 'qr' | 'stant'
+    activeTabId: 'colado',
+    activePrizeId: 'colado-kahve',
+    drawerPool: 'session1',
     pools: {
-      qr: { rawText: '', rawRecords: [], sessions: [], nameCol: null, contactCol: null, scoreCol: null },
-      stant: { rawText: '', rawRecords: [], nameCol: null, contactCol: null, scoreCol: null }
+      session1: { rawText: '', rawRecords: [], nameCol: null, contactCol: null, scoreCol: null },
+      session2: { rawText: '', rawRecords: [], nameCol: null, contactCol: null, scoreCol: null },
+      session3: { rawText: '', rawRecords: [], nameCol: null, contactCol: null, scoreCol: null },
+      stant: { rawText: '', rawRecords: [], nameCol: null, contactCol: null, scoreCol: null },
+      session4: { rawText: '', rawRecords: [], sessions: [], nameCol: null, contactCol: null, scoreCol: null }
     },
     minScore: 6,
     minSessions: 1,
@@ -120,6 +129,7 @@
 
   const el = {
     tabsBar: document.getElementById('tabsBar'),
+    fullscreenBtn: document.getElementById('fullscreenBtn'),
     drawerToggleBtn: document.getElementById('drawerToggleBtn'),
     drawerCloseBtn: document.getElementById('drawerCloseBtn'),
     doneDrawerBtn: document.getElementById('doneDrawerBtn'),
@@ -155,7 +165,6 @@
     resetHistoryBtn: document.getElementById('resetHistoryBtn'),
     sponsorLogoWrap: document.getElementById('sponsorLogoWrap'),
     sponsorLogoImg: document.getElementById('sponsorLogoImg'),
-    stageModeLabel: document.getElementById('stageModeLabel'),
     tierBadge: document.getElementById('tierBadge'),
     stagePrizeTitle: document.getElementById('stagePrizeTitle'),
     prizePills: document.getElementById('prizePills'),
@@ -397,8 +406,8 @@
     const poolObj = state.pools[poolKey];
     const prevKeys = state.excludePrevious ? getPreviousWinnerKeys(poolKey) : new Set();
 
-    // Multi-session aggregation for QR pool
-    if (poolKey === 'qr' && poolObj.sessions && poolObj.sessions.length > 0) {
+    // Multi-session aggregation for 4. Oturum / Teol pool
+    if (poolKey === 'session4' && poolObj.sessions && poolObj.sessions.length > 0) {
       const personMap = new Map();
 
       poolObj.sessions.forEach((session) => {
@@ -470,9 +479,9 @@
     const tab = TABS.find((t) => t.id === tabId) || TABS[0];
     state.activeTabId = tab.id;
     state.activePrizeId = tab.prizes[0].id;
-    state.drawerPool = tab.pool;
 
     const prize = getActivePrize();
+    state.drawerPool = prize.pool || tab.pool;
     el.prizeInput.value = prize.title;
     state.winnerCount = prize.count;
     el.winnerCountInput.value = prize.count;
@@ -487,39 +496,40 @@
     if (!prize) return;
 
     state.activePrizeId = prize.id;
+    state.drawerPool = prize.pool || tab.pool;
     el.prizeInput.value = prize.title;
     state.winnerCount = prize.count;
     el.winnerCountInput.value = prize.count;
+    syncDrawerPoolInputs();
     updateUI();
   }
 
   function syncDrawerPoolInputs() {
     el.pasteInput.value = state.pools[state.drawerPool].rawText || '';
+    el.poolListLabel.textContent = POOL_LABELS[state.drawerPool] || 'Katılımcı Listesi';
+
     if (state.drawerPool === 'stant') {
-      el.poolListLabel.textContent = 'Stant Avı Skor Listesi';
       el.stantBlock.classList.remove('is-hidden');
       el.sessionFilterBlock.classList.add('is-hidden');
       const scoreCol = state.pools.stant.scoreCol;
       el.stantHint.textContent = scoreCol
         ? `"${scoreCol}" değeri en az ${state.minScore} olanlar dahil edilir.`
         : 'Puan sütunu yoksa listedeki tüm isimler dahil edilir.';
-    } else if (state.drawerPool === 'stand') {
-      el.poolListLabel.textContent = 'Kulüp Standı Oyunu Listesi';
-      el.stantBlock.classList.add('is-hidden');
-      el.sessionFilterBlock.classList.add('is-hidden');
-    } else {
-      el.poolListLabel.textContent = 'Oturum Yoklama Listeleri (1–4. Oturum)';
+    } else if (state.drawerPool === 'session4') {
       el.stantBlock.classList.add('is-hidden');
       el.sessionFilterBlock.classList.remove('is-hidden');
-      const sessCount = state.pools.qr.sessions.length;
+      const sessCount = state.pools.session4.sessions.length;
       if (sessCount > 0) {
-        const eligibleCount = getProcessedPool('qr').length;
+        const eligibleCount = getProcessedPool('session4').length;
         el.sessionHint.textContent = `${sessCount} oturum yüklendi • En az ${state.minSessions} oturuma katılan: ${eligibleCount} kişi`;
         el.clearSessionsBtn.classList.remove('is-hidden');
       } else {
         el.sessionHint.textContent = "4 oturum CSV'sini birlikte seçerseniz en az 3'üne katılanları otomatik süzer.";
         el.clearSessionsBtn.classList.add('is-hidden');
       }
+    } else {
+      el.stantBlock.classList.add('is-hidden');
+      el.sessionFilterBlock.classList.add('is-hidden');
     }
   }
 
@@ -560,7 +570,7 @@
   function updateUI() {
     const tab = getActiveTab();
     const prize = getActivePrize();
-    const activePoolKey = tab.pool;
+    const activePoolKey = prize.pool || tab.pool;
     const eligible = getProcessedPool(activePoolKey);
     const count = eligible.length;
 
@@ -570,21 +580,22 @@
     renderTabs();
     renderPrizePills(tab);
 
+    const activeLogo = prize.logo || tab.logo;
+    const activeTier = prize.tier || tab.tier;
+    const isStantActive = Boolean(prize.isStant || tab.isStant);
+
     // Logo display (auto-hides gracefully if image file doesn't exist yet)
-    if (tab.logo) {
+    if (activeLogo) {
       el.sponsorLogoImg.onload = () => el.sponsorLogoWrap.classList.remove('is-hidden');
       el.sponsorLogoImg.onerror = () => el.sponsorLogoWrap.classList.add('is-hidden');
-      el.sponsorLogoImg.src = tab.logo;
-      el.sponsorLogoImg.alt = `${tab.name} Logo`;
+      el.sponsorLogoImg.src = activeLogo;
+      el.sponsorLogoImg.alt = `${prize.label || tab.name} Logo`;
     } else {
       el.sponsorLogoWrap.classList.add('is-hidden');
     }
 
-    el.stageModeLabel.textContent = tab.isStant
-      ? 'STANT AVI ÇEKİLİŞİ (14.00)'
-      : (tab.isStand ? 'KULÜP STANDI OYUNU' : 'SON OTURUM ÇEKİLİŞİ');
-    if (tab.tier) {
-      el.tierBadge.textContent = tab.tier;
+    if (activeTier) {
+      el.tierBadge.textContent = activeTier;
       el.tierBadge.classList.remove('is-hidden');
     } else {
       el.tierBadge.classList.add('is-hidden');
@@ -603,13 +614,11 @@
     el.stagePrizeTitle.textContent = prizeTitle;
 
     if (count === 0) {
-      el.stageMeta.textContent = tab.isStant
-        ? 'Stant Avı listesini yüklemek için sağ üstten "Liste & Ayarlar"ı açın'
-        : (tab.isStand
-          ? 'Kulüp Standı listesini yüklemek için sağ üstten "Liste & Ayarlar"ı açın'
-          : 'Son oturum QR listesini yüklemek için sağ üstten "Liste & Ayarlar"ı açın');
+      el.stageMeta.textContent = '';
+      el.stageMeta.classList.add('is-hidden');
     } else {
       el.stageMeta.textContent = `${count} Katılımcı • ${state.winnerCount} Asil + ${state.reserveCount} Yedek`;
+      el.stageMeta.classList.remove('is-hidden');
     }
 
     el.drawBtn.disabled = state.isRolling || count < state.winnerCount || state.winnerCount < 1;
@@ -722,7 +731,8 @@
   async function runDraw() {
     const tab = getActiveTab();
     const prize = getActivePrize();
-    const eligible = getProcessedPool(tab.pool);
+    const poolKey = prize.pool || tab.pool;
+    const eligible = getProcessedPool(poolKey);
     if (eligible.length < state.winnerCount || state.isRolling) return;
 
     closeDrawer();
@@ -788,17 +798,17 @@
     }
 
     el.drumBox.classList.remove('is-hit');
-    finalizeDraw(tab, prize, primary, reserves);
+    finalizeDraw(tab, prize, primary, reserves, poolKey);
   }
 
-  function finalizeDraw(tab, prize, primary, reserves) {
+  function finalizeDraw(tab, prize, primary, reserves, poolKey) {
     state.isRolling = false;
     el.drumBox.classList.remove('is-rolling');
 
     const drawRecord = {
       id: Date.now(),
       timestamp: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
-      pool: tab.pool,
+      pool: poolKey,
       tabId: tab.id,
       prizeId: prize.id,
       prize: el.prizeInput.value.trim() || prize.title,
@@ -819,9 +829,9 @@
     state.pools[poolKey].rawText = rawText;
     state.pools[poolKey].rawRecords = records;
     detectColumnsForPool(poolKey, columns, records);
-    if (poolKey === 'qr') {
+    if (poolKey === 'session4') {
       const detected = detectColumnsForRecords(columns, records);
-      state.pools.qr.sessions = records.length > 0
+      state.pools.session4.sessions = records.length > 0
         ? [{ fileName: 'Yapıştırılan Liste', records, ...detected }]
         : [];
       state.minSessions = 1;
@@ -831,7 +841,7 @@
     updateUI();
   }
 
-  function applySessionFilesToQrPool(fileEntries) {
+  function applySessionFilesToSession4Pool(fileEntries) {
     const sessions = [];
     fileEntries.forEach(({ name, text }) => {
       const { records, columns } = parseInputText(text);
@@ -840,8 +850,8 @@
         sessions.push({ fileName: name, records, ...detected });
       }
     });
-    state.pools.qr.sessions = sessions;
-    state.pools.qr.rawText = sessions.map((s) => `• ${s.fileName} (${s.records.length} kayıt)`).join('\n');
+    state.pools.session4.sessions = sessions;
+    state.pools.session4.rawText = sessions.map((s) => `• ${s.fileName} (${s.records.length} kayıt)`).join('\n');
     state.minSessions = sessions.length >= 3 ? 3 : 1;
     el.minSessionsInput.value = state.minSessions;
     syncDrawerPoolInputs();
@@ -912,7 +922,7 @@
     if (state.history.length === 0) return;
     const rows = [['Saat', 'Havuz', 'Ödül', 'Sıra', 'Ad Soyad', 'İletişim', 'Puan']];
     state.history.forEach((draw) => {
-      const poolLabel = draw.pool === 'stant' ? 'Stant Avı' : (draw.pool === 'stand' ? 'Kulüp Standı' : 'Son Oturum QR');
+      const poolLabel = POOL_LABELS[draw.pool] || draw.pool;
       draw.primary.forEach((p, idx) => {
         rows.push([draw.timestamp, poolLabel, p.award ? `${draw.prize} (${p.award})` : draw.prize, `Asil #${idx + 1}`, p.name, p.contact || '', p.score !== null ? p.score : '']);
       });
@@ -983,7 +993,21 @@
   }
 
   // Events
-  el.drawerToggleBtn.addEventListener('click', () => openDrawer(getActiveTab().pool));
+  function updateFullscreenLabel() {
+    if (!el.fullscreenBtn) return;
+    el.fullscreenBtn.textContent = document.fullscreenElement ? '⛶ Tam Ekrandan Çık' : '⛶ Tam Ekran';
+  }
+
+  el.fullscreenBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+  document.addEventListener('fullscreenchange', updateFullscreenLabel);
+
+  el.drawerToggleBtn.addEventListener('click', () => openDrawer(getActivePrize().pool || getActiveTab().pool));
   el.drawerCloseBtn.addEventListener('click', closeDrawer);
   el.doneDrawerBtn.addEventListener('click', closeDrawer);
   el.drawerBackdrop.addEventListener('click', closeDrawer);
@@ -992,14 +1016,14 @@
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    if (state.drawerPool === 'qr' && files.length > 1) {
+    if (state.drawerPool === 'session4' && files.length > 1) {
       Promise.all(files.map((file) => new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (evt) => resolve({ name: file.name, text: String(evt.target.result || '') });
         reader.readAsText(file, 'UTF-8');
       }))).then((entries) => {
         el.pasteInput.value = entries.map((item) => item.name).join('\n');
-        applySessionFilesToQrPool(entries);
+        applySessionFilesToSession4Pool(entries);
       });
       return;
     }
@@ -1032,9 +1056,9 @@
     updateUI();
   });
   el.clearSessionsBtn.addEventListener('click', () => {
-    state.pools.qr.sessions = [];
-    state.pools.qr.rawRecords = [];
-    state.pools.qr.rawText = '';
+    state.pools.session4.sessions = [];
+    state.pools.session4.rawRecords = [];
+    state.pools.session4.rawText = '';
     state.minSessions = 1;
     el.minSessionsInput.value = 1;
     el.fileInput.value = '';
@@ -1113,5 +1137,5 @@
   });
 
   loadHistory();
-  selectTab('stant-avi');
+  selectTab('oturum-1');
 })();

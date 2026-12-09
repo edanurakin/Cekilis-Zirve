@@ -52,30 +52,28 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* Sponsor & Stant Avı Tabs */
-.tabs-bar {
+/* Drawer Brand / Session List */
+.drawer-tabs {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 0 4px;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .tab-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  width: 100%;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.85);
+  background: #f8fbff;
   color: var(--text-soft);
   font-family: inherit;
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 999px;
+  padding: 9px 12px;
+  border-radius: 10px;
   cursor: pointer;
-  white-space: nowrap;
+  text-align: left;
   transition: all 0.15s ease;
 }
 
@@ -133,6 +131,12 @@ body {
   color: var(--sky);
 }
 
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .drawer-toggle {
   border: 1px solid var(--border);
   background: var(--surface);
@@ -171,29 +175,34 @@ body {
 }
 
 .stage__brand-row {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .sponsor-logo-wrap {
-  width: 64px;
-  height: 64px;
+  height: 80px;
+  min-width: 80px;
+  max-width: 220px;
   border-radius: 16px;
   background: #ffffff;
   border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
 
 .sponsor-logo-img {
+  height: 100%;
+  width: auto;
   max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
+  border-radius: 9px;
 }
 
 .stage__badges {
@@ -236,6 +245,11 @@ body {
   justify-content: center;
   gap: 8px;
   margin-top: 4px;
+}
+
+.prize-pills--topbar {
+  margin-top: 14px;
+  padding-bottom: 4px;
 }
 
 .prize-pill {
